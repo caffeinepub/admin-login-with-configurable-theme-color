@@ -1,0 +1,85 @@
+{
+  "kind": "build_request",
+  "title": "Admin login with configurable theme color",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement an admin authentication flow using a fixed admin login ID (email) and password provided by the user, and gate access to admin-only screens behind a successful login.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4",
+          "msg-6"
+        ],
+        "quotes": [
+          "Create admin login ID",
+          "How we get login ID and password",
+          "User id- Akhandayogadana@gmail.com \nPassword- Akhand@2026"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A login screen exists where the admin can enter login ID and password.",
+        "The provided admin credentials (login ID: Akhandayogadana@gmail.com; password: Akhand@2026) successfully authenticate.",
+        "Incorrect credentials are rejected with a clear error message.",
+        "Admin session state persists across page refresh during the active session (e.g., via secure local storage token or equivalent) and can be cleared by logout.",
+        "The backend does not store or transmit the admin password in plaintext (store a one-way hash and verify)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Add an admin-accessible setting to change the website theme color and apply it consistently across the UI (primary accents, buttons, links, focus rings) without requiring code changes.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-8",
+          "msg-9"
+        ],
+        "quotes": [
+          "Theme color",
+          "Got it — starting the build now."
+        ]
+      },
+      "acceptanceCriteria": [
+        "An authenticated admin can select a theme primary color (at minimum via a color picker or predefined palette).",
+        "The selected theme color is persisted in the backend and is applied for all users on page load.",
+        "Theme color changes take effect immediately after saving (no full redeploy required).",
+        "If no theme color has been set yet, the app uses a sensible default theme color."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Provide a coherent visual theme (colors, typography, spacing, and component styling) that fits a calm, professional admin portal, avoiding a blue/purple primary palette, and apply it consistently across all screens.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-8"
+        ],
+        "quotes": [
+          "Theme color"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The UI uses a consistent color system with a non-blue/non-purple primary accent by default.",
+        "Typography, spacing, and component styles (buttons, inputs, cards) look consistent across login, admin settings, and any public pages.",
+        "The theme system supports swapping the primary accent color as configured in REQ-2 without breaking contrast/readability."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (all logic in the main actor).",
+    "Do not modify files under frontend/src/components/ui or other immutable paths listed in SYSTEM_CONTEXT; compose those components instead.",
+    "Use English for all user-facing UI text."
+  ],
+  "nonGoals": [
+    "Internet Identity login flow (not requested for admin login).",
+    "Multiple admin accounts, role-based permissions, or user management.",
+    "Password reset, email verification, or MFA.",
+    "Real-time collaboration or live-update mechanisms beyond normal page reload/fetch."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

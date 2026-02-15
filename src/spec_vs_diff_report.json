@@ -1,0 +1,94 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T17:19:45.238Z",
+  "summary": "The diff adds a frontend-only fixed-credential admin login with localStorage session and an admin theme settings UI that saves a theme color to the backend and applies it via CSS variables. However, key security and backend-auth requirements from REQ-1 are not implemented, and the default theme behavior conflicts with REQ-3. The diff also introduces Internet Identity/secret-token access control and unrelated user profile features that were not requested and partially contradict the stated non-goals.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Backend-verified admin authentication using the fixed admin login ID/email and password, with admin-only gating based on successful authentication.",
+      "reason": "Admin authentication is implemented entirely on the frontend by comparing against hardcoded credentials; the backend exposes only an `isAdmin()` based on AccessControl/Principal and has no login endpoint or password verification tied to the fixed email/password.",
+      "evidence": [
+        "frontend/src/admin/auth.ts",
+        "frontend/src/components/AdminRouteGuard.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "The backend must not store or transmit the admin password in plaintext (store a one-way hash and verify).",
+      "reason": "No password hashing or password verification exists in the backend. The plaintext password is hardcoded in the frontend and compared locally, and backend/main.mo contains no credential storage/verification logic.",
+      "evidence": [
+        "frontend/src/admin/auth.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "If no theme color has been set yet, the app uses a sensible default theme color (non-blue/non-purple per REQ-3).",
+      "reason": "Backend default theme color is set to the string \"blue\" and the frontend only applies a theme color when it is a hex string and not equal to \"blue\", which prevents applying a sensible non-blue default on load.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Use a consistent color system with a non-blue/non-purple primary accent by default, applied consistently across screens.",
+      "reason": "Global CSS defines a warm amber default primary, but backend returns \"blue\" as the default theme color. The app’s on-load theme application logic skips non-hex values and explicitly checks `themeColor !== 'blue'`, creating an inconsistent/default mismatch between configured theme state and UI defaults.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity-based identity handling and actor initialization with a secret URL parameter token for access control initialization.",
+      "reason": "The BuildRequest explicitly lists Internet Identity login flow as a non-goal for admin login; nonetheless, the diff relies on `useInternetIdentity` and initializes access control with a `caffeineAdminToken` URL parameter.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/utils/urlParams.ts"
+      ]
+    },
+    {
+      "description": "Backend user profile CRUD and storage keyed by Principal.",
+      "reason": "User profile management is not part of REQ-1/REQ-2/REQ-3 and is unrelated to admin login or theme color settings.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Per-admin theme color map keyed by Principal (`adminThemeColors`) with admin-only retrieval/removal endpoints.",
+      "reason": "REQ-2 asks for a single persisted site-wide theme primary color applied for all users; per-admin theme color storage and related endpoints were not requested and are not used by the shown frontend.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/admin/auth.ts",
+    "frontend/src/components/AdminRouteGuard.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AdminLogin.tsx",
+    "frontend/src/pages/AdminThemeSettings.tsx",
+    "frontend/src/theme/applyThemeColor.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

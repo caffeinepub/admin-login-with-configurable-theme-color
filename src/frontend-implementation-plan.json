@@ -1,0 +1,108 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Admin login and configurable theme color (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Add an admin email/password login screen, persist an admin session across refresh, and gate admin-only screens behind login with clear errors and logout.",
+      "acceptanceCriteria": [
+        "A login screen exists where the admin can enter login ID and password.",
+        "The provided admin credentials (login ID: Akhandayogadana@gmail.com; password: Akhand@2026) successfully authenticate.",
+        "Incorrect credentials are rejected with a clear error message.",
+        "Admin session state persists across page refresh during the active session (e.g., via secure local storage token or equivalent) and can be cleared by logout.",
+        "The backend does not store or transmit the admin password in plaintext (store a one-way hash and verify)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/admin/auth.ts",
+          "operation": "create",
+          "description": "Implement a small admin auth utility for the fixed credentials: sign-in (validate email/password), sign-out (clear stored session), and session persistence via localStorage (e.g., a session flag + issued-at timestamp). Do not persist the password. (Component note: Follow the selected 'authorization' component guidance for logout behavior like clearing cached app data; verify the component's usage instructions before implementing.)"
+        },
+        {
+          "path": "frontend/src/pages/AdminLogin.tsx",
+          "operation": "create",
+          "description": "Create the admin login screen with English UI copy, fields for login ID and password, submit handling, and clear error messaging for invalid credentials. On success, create the admin session and navigate to the admin-only settings screen. Use existing shadcn/ui components by composing them (do not modify anything under frontend/src/components/ui). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AdminRouteGuard.tsx",
+          "operation": "create",
+          "description": "Create a route guard wrapper that checks admin session state and either renders the protected admin screen or shows an access denied message + link/button to the login screen. (Component note: Use the selected 'authorization' component pattern for an AccessDenied screen experience; verify the component's usage instructions before implementing.)"
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell and minimal routing that wires: (1) an admin login route/view, and (2) an admin theme settings route/view wrapped with AdminRouteGuard. Also wire a logout action in the admin area that clears admin session state and navigates back to login. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure App routing and auth gating are mounted correctly (import path resolution for the newly created frontend/src/App.tsx and frontend/src/index.css remains valid). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Provide an admin-only UI to change the global theme primary color and apply it across the app by loading/saving the theme color via backend calls.",
+      "acceptanceCriteria": [
+        "An authenticated admin can select a theme primary color (at minimum via a color picker or predefined palette).",
+        "The selected theme color is persisted in the backend and is applied for all users on page load.",
+        "Theme color changes take effect immediately after saving (no full redeploy required).",
+        "If no theme color has been set yet, the app uses a sensible default theme color."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useThemeColor.ts",
+          "operation": "create",
+          "description": "Implement a hook that fetches the current theme color on app load using the existing actor (useActor) and backend interface methods (e.g., getThemeColor). Expose loading/error state and a setter that saves changes via the backend (e.g., setDefaultThemeColor or the appropriate theme save function) and updates the UI immediately. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/theme/applyThemeColor.ts",
+          "operation": "create",
+          "description": "Add a small helper to apply the chosen theme color to the app by updating CSS variables (e.g., --primary and any related variables used by Tailwind/shadcn tokens) on document.documentElement, so changes take effect immediately after saving. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AdminThemeSettings.tsx",
+          "operation": "create",
+          "description": "Create an admin-only Theme Settings screen with a color picker (native input[type=\"color\"] or a composed shadcn/ui input) and a Save action. On save: call the theme save function from useThemeColor, apply theme variables immediately, and show success/error feedback. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Theme Settings screen into the app routing as an admin-only route wrapped with AdminRouteGuard, and ensure the app triggers an initial theme load on startup so all users see the persisted theme color on page load. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Apply a calm, professional admin-portal visual theme with consistent typography/spacing/components and a non-blue/non-purple default primary accent, supporting runtime primary color swapping.",
+      "acceptanceCriteria": [
+        "The UI uses a consistent color system with a non-blue/non-purple primary accent by default.",
+        "Typography, spacing, and component styles (buttons, inputs, cards) look consistent across login, admin settings, and any public pages.",
+        "The theme system supports swapping the primary accent color as configured in REQ-2 without breaking contrast/readability."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styling and CSS variable defaults for the design system tokens (including a calm, professional non-blue/non-purple default primary accent). Ensure primary accents, links, focus rings, and button styles are driven by CSS variables so runtime updates work. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme token mapping only if necessary to ensure primary accents/buttons/links/focus rings consistently reference the CSS variables that will be updated by the theme color system. Keep changes compatible with existing shadcn/ui token conventions. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AdminLogin.tsx",
+          "operation": "modify",
+          "description": "Align the login screen layout, spacing, typography, and component styling with the calm/professional theme, ensuring focus rings and primary accents are driven by the theme variables (and remain readable). Use composed shadcn/ui components without modifying immutable UI paths. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AdminThemeSettings.tsx",
+          "operation": "modify",
+          "description": "Align the admin settings screen styling with the global theme (cards/sections, buttons, inputs), ensuring the chosen primary color updates accents consistently and maintains contrast/readability. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-an-admin-authentication-flow-using-a-fixed-admin-login-id-email-and-password-provided-by-the-user-and-gate-access-to-admin-only-screens-behind-a-successful-login",
+      "featureTitle": "Implement an admin authentication flow using a fixed admin login ID (email) and password provided by the user, and gate access to admin-only screens behind a successful login.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/admin/auth.ts",
+        "frontend/src/components/AdminRouteGuard.tsx",
+        "frontend/src/main.tsx",
+        "frontend/src/pages/AdminLogin.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-admin-accessible-setting-to-change-the-website-theme-color-and-apply-it-consistently-across-the-ui-primary-accents-buttons-links-focus-rings-without-requiring-code-changes",
+      "featureTitle": "Add an admin-accessible setting to change the website theme color and apply it consistently across the UI (primary accents, buttons, links, focus rings) without requiring code changes.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/AdminThemeSettings.tsx",
+        "frontend/src/theme/applyThemeColor.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-a-coherent-visual-theme-colors-typography-spacing-and-component-styling-that-fits-a-calm-professional-admin-portal-avoiding-a-blue-purple-primary-palette-and-apply-it-consistently-across-all-screens",
+      "featureTitle": "Provide a coherent visual theme (colors, typography, spacing, and component styling) that fits a calm, professional admin portal, avoiding a blue/purple primary palette, and apply it consistently across all screens.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/src/pages/AdminLogin.tsx",
+        "frontend/src/pages/AdminThemeSettings.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

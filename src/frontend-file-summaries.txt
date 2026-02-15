@@ -1,0 +1,11 @@
+{
+  "frontend/src/index.css": "Global styles with OKLCH color system using warm amber/orange as default primary color, supporting both light and dark modes with proper contrast ratios.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with Inter font family, custom shadows (soft, medium), and complete OKLCH color token mapping for the design system.",
+  "frontend/src/admin/auth.ts": "Admin authentication utility managing fixed credentials (email/password), session persistence in localStorage with 24-hour expiration, and session validation.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching and updating theme color from the backend, with proper cache invalidation.",
+  "frontend/src/theme/applyThemeColor.ts": "Helper functions to convert hex colors to OKLCH format and dynamically update CSS variables for primary color tokens in both light and dark modes.",
+  "frontend/src/components/AdminRouteGuard.tsx": "Route guard component that checks admin authentication status and displays an access denied screen with navigation to login for unauthenticated users.",
+  "frontend/src/pages/AdminLogin.tsx": "Admin login page with email/password form, validation against fixed credentials, error handling, and session creation on successful authentication.",
+  "frontend/src/pages/AdminThemeSettings.tsx": "Admin theme settings page with preset color palette, custom color picker, live preview, and save functionality that persists theme color to backend and applies it immediately.",
+  "frontend/src/App.tsx": "Main application component managing view state between login and settings pages, applying persisted theme color on load, and handling authentication flow."
+}

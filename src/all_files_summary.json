@@ -1,0 +1,21 @@
+{
+  "backend/main.mo": "Defines access-controlled user profiles and admin-managed theme color settings with permission checks and storage maps.",
+  "feature_evidence.json": "Lists implemented features, associated files, components, test IDs, and confidence levels for admin auth, theme settings, and visual design.",
+  "frontend-file-summaries.txt": "Provides short descriptions of multiple frontend files including auth, theme, hooks, pages, and global styles.",
+  "frontend/index.css": "Defines OKLCH-based global color variables and Tailwind base styling for light and dark modes.",
+  "frontend/index.html": "HTML entry point mounting the React app and loading main.tsx.",
+  "frontend/src/admin/auth.ts": "Fixed-credential admin authentication with localStorage session handling and expiration.",
+  "frontend/src/App.tsx": "Main app component handling admin login, routing, and applying persisted theme colors.",
+  "frontend/src/components/AdminRouteGuard.tsx": "Protects admin-only views by checking auth state and showing an access-denied screen if unauthorized.",
+  "frontend/src/hooks/useActor.ts": "Creates and manages a backend actor tied to Internet Identity, refetching dependent queries on identity change.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides React context and helpers for managing Internet Identity authentication state and login flows.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for retrieving and updating theme color via backend actor.",
+  "frontend/src/index.css": "Sets Tailwind layers and defines extensive light/dark mode OKLCH CSS variables for theming.",
+  "frontend/src/main.tsx": "Bootstraps the React app with React Query and an Internet Identity provider.",
+  "frontend/src/pages/AdminLogin.tsx": "Provides an admin login form with validation, loading state, and styled UI components.",
+  "frontend/src/pages/AdminThemeSettings.tsx": "Displays admin controls for selecting and saving theme colors, applying them through a mutation and UI updates.",
+  "frontend/src/theme/applyThemeColor.ts": "Converts hex colors to OKLCH and updates CSS variables to apply dynamic theme colors.",
+  "frontend/src/utils/urlParams.ts": "Utility helpers for reading, persisting, and clearing URL parameters and session values.",
+  "frontend/tailwind.config.js": "Configures Tailwind theme extensions using OKLCH CSS variables and adds typography, animations, and container queries.",
+  "project_state.json": "Defines the project’s current state, including admin authentication, theme configuration, and draft/publish workflow requirements. Lists implemented features, pending requests, and architectural notes for the build."
+}

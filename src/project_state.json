@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Building a website/app with an admin login system and configurable theme color, with the ability to update content after going live via draft/publish workflow.",
+  "architectural_notes": [
+    "Admin authentication needed (credentials should be set/configurable, not hardcoded).",
+    "Provide a theme/color configuration mechanism (e.g., central theme settings applied site-wide).",
+    "Maintain a draft vs live publishing workflow for safe post-launch edits."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-an-admin-authentication-flow-using-a-fixed-admin-login-id-email-and-password-provided-by-the-user-and-gate-access-to-admin-only-screens-behind-a-successful-login",
+      "title": "Implement an admin authentication flow using a fixed admin login ID (email) and password provided by the user, and gate access to admin-only screens behind a successful login.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-admin-accessible-setting-to-change-the-website-theme-color-and-apply-it-consistently-across-the-ui-primary-accents-buttons-links-focus-rings-without-requiring-code-changes",
+      "title": "Add an admin-accessible setting to change the website theme color and apply it consistently across the UI (primary accents, buttons, links, focus rings) without requiring code changes.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-a-coherent-visual-theme-colors-typography-spacing-and-component-styling-that-fits-a-calm-professional-admin-portal-avoiding-a-blue-purple-primary-palette-and-apply-it-consistently-across-all-screens",
+      "title": "Provide a coherent visual theme (colors, typography, spacing, and component styling) that fits a calm, professional admin portal, avoiding a blue/purple primary palette, and apply it consistently across all screens.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create an admin login (admin username/password authentication)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Allow changing the website theme color",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Support post-launch updates via draft mode and publish to live site",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Admin login with configurable theme color",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
